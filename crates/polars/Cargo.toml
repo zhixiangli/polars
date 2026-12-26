@@ -114,6 +114,7 @@ aws-config = ["aws", "polars-io/aws-config"]
 http = ["async", "cloud", "polars-io/http"]
 azure = ["async", "cloud", "polars-io/azure"]
 gcp = ["async", "cloud", "polars-io/gcp"]
+gcp-sdk = ["gcp", "polars-io/gcp-sdk"]
 lazy = ["polars-core/lazy", "polars-lazy"]
 # commented out until UB is fixed
 # parallel = ["polars-core/parallel"]

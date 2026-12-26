@@ -45,6 +45,7 @@ memchr = { workspace = true }
 memmap = { workspace = true }
 num-traits = { workspace = true }
 object_store = { workspace = true, optional = true }
+object-store-gcs = { workspace = true, optional = true }
 parking_lot = { workspace = true, optional = true }
 parquet-key-management = { workspace = true, optional = true }
 percent-encoding = { workspace = true }
@@ -166,6 +167,8 @@ aws = ["object_store/aws", "cloud", "reqwest", "dep:http"]
 aws-config = ["aws", "dep:aws-config", "dep:aws-credential-types", "dep:aws-runtime"]
 azure = ["object_store/azure", "cloud"]
 gcp = ["object_store/gcp", "cloud"]
+# Opt-in GCS backend backed by the official `google-cloud-storage` Rust SDK (gRPC BidiReadObject).
+gcp-sdk = ["gcp", "dep:object-store-gcs", "object-store-gcs/compat", "object-store-gcs/default-rustls-provider"]
 http = ["object_store/http", "cloud"]
 temporal = ["dtype-datetime", "dtype-date", "dtype-time"]
 simd = []

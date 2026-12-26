@@ -115,6 +115,7 @@ num-derive = "0.5.1"
 num-traits = "0.2"
 numpy = "0.30"
 object_store = { version = "0.14.2", default-features = false, features = ["fs"] }
+object-store-gcs = { path = "../../object-store-gcs", default-features = false }
 parking_lot = "0.12"
 parquet-key-management = { version = "0.8", default-features = false, features = ["aws-lc-rs"] }
 percent-encoding = "2.3"

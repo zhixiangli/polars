@@ -13,8 +13,10 @@ use object_store::aws::{AmazonS3Builder, AwsCredential};
 pub use object_store::azure::AzureConfigKey;
 #[cfg(feature = "azure")]
 use object_store::azure::MicrosoftAzureBuilder;
-#[cfg(feature = "gcp")]
+#[cfg(all(feature = "gcp", not(feature = "gcp-sdk")))]
 use object_store::gcp::GoogleCloudStorageBuilder;
+#[cfg(all(feature = "gcp", feature = "gcp-sdk"))]
+use object_store_gcs::compat::GoogleCloudStorageBuilder;
 #[cfg(feature = "gcp")]
 pub use object_store::gcp::GoogleConfigKey;
 use polars_error::*;
